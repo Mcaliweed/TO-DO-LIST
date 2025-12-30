@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Title and Stats -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-check-circle"></i> Interactive To-Do</h1>
+                <p class="subtitle">Stay organized and productive</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-circle total">
+                            <span id="total-tasks">0</span>
+                        </div>
+                        <p>Total</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-circle completed">
+                            <span id="completed-tasks">0</span>
+                        </div>
+                        <p>Done</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-circle pending">
+                            <span id="pending-tasks">0</span>
+                        </div>
+                        <p>Pending</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-circle today">
+                            <span id="today-tasks">0</span>
+                        </div>
+                        <p>Today</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="date-section">
+                <div class="current-date">
+                    <div class="date-day" id="current-day">Monday</div>
+                    <div class="date-full" id="current-date">January 1, 2024</div>
+                </div>
+                <div class="time" id="current-time">12:00 PM</div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Left Panel: Task Input and Filters -->
+            <div class="left-panel">
+                <div class="input-card">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Task</h3>
+                    
+                    <div class="input-group">
+                        <input type="text" id="task-input" placeholder="What needs to be done?">
+                        <button id="add-task-btn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    
+                    <div class="task-options">
+                        <div class="option">
+                            <label for="priority-select"><i class="fas fa-flag"></i> Priority</label>
+                            <select id="priority-select">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option">
+                            <label for="category-select"><i class="fas fa-tag"></i> Category</label>
+                            <select id="category-select">
+                                <option value="personal">Personal</option>
+                                <option value="work" selected>Work</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="health">Health</option>
+                                <option value="learning">Learning</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option">
+                            <label for="due-date"><i class="fas fa-calendar-day"></i> Due Date</label>
+                            <input type="date" id="due-date">
+                        </div>
+                    </div>
+                    
+                    <div class="quick-add">
+                        <h4>Quick Add:</h4>
+                        <div class="quick-buttons">
+                            <button class="quick-btn" data-task="Morning workout">
+                                <i class="fas fa-dumbbell"></i> Workout
+                            </button>
+                            <button class="quick-btn" data-task="Read 30 minutes">
+                                <i class="fas fa-book"></i> Read
+                            </button>
+                            <button class="quick-btn" data-task="Reply to emails">
+                                <i class="fas fa-envelope"></i> Emails
+                            </button>
+                            <button class="quick-btn" data-task="Grocery shopping">
+                                <i class="fas fa-shopping-cart"></i> Groceries
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filters-card">
+                    <h3><i class="fas fa-filter"></i> Filter Tasks</h3>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-list"></i> All Tasks
+                        </button>
+                        <button class="filter-btn" data-filter="today">
+                            <i class="fas fa-sun"></i> Today
+                        </button>
+                        <button class="filter-btn" data-filter="pending">
+                            <i class="fas fa-clock"></i> Pending
+                        </button>
+                        <button class="filter-btn" data-filter="completed">
+                            <i class="fas fa-check"></i> Completed
+                        </button>
+                        <button class="filter-btn" data-filter="high">
+                            <i class="fas fa-exclamation-circle"></i> High Priority
+                        </button>
+                    </div>
+                    
+                    <div class="category-filters">
+                        <h4>By Category:</h4>
+                        <div class="category-buttons">
+                            <button class="category-filter" data-category="all">All</button>
+                            <button class="category-filter" data-category="work">Work</button>
+                            <button class="category-filter" data-category="personal">Personal</button>
+                            <button class="category-filter" data-category="shopping">Shopping</button>
+                            <button class="category-filter" data-category="health">Health</button>
+                            <button class="category-filter" data-category="learning">Learning</button>
+                        </div>
+                    </div>
+                    
+                    <div class="sort-options">
+                        <h4>Sort By:</h4>
+                        <select id="sort-select">
+                            <option value="added">Date Added</option>
+                            <option value="due">Due Date</option>
+                            <option value="priority">Priority</option>
+                            <option value="alphabetical">Alphabetical</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="motivation-card">
+                    <h3><i class="fas fa-bolt"></i> Daily Motivation</h3>
+                    <p id="motivation-text">"The secret of getting ahead is getting started."</p>
+                    <div class="progress-ring">
+                        <svg width="100" height="100">
+                            <circle class="progress-ring-circle" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="progress-percent" id="completion-percent">0%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel: Task List -->
+            <div class="right-panel">
+                <div class="tasks-header">
+                    <h2><i class="fas fa-tasks"></i> Your Tasks</h2>
+                    <div class="tasks-actions">
+                        <button id="clear-completed" class="btn-secondary">
+                            <i class="fas fa-trash"></i> Clear Completed
+                        </button>
+                        <button id="select-all" class="btn-secondary">
+                            <i class="fas fa-check-double"></i> Select All
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="tasks-container" id="tasks-container">
+                    <!-- Tasks will be inserted here by JavaScript -->
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task to get started!</p>
+                    </div>
+                </div>
+                
+                <div class="bulk-actions">
+                    <div class="selected-count">
+                        <span id="selected-count">0</span> tasks selected
+                    </div>
+                    <div class="bulk-buttons">
+                        <button id="bulk-complete" class="btn-success" disabled>
+                            <i class="fas fa-check"></i> Mark Complete
+                        </button>
+                        <button id="bulk-delete" class="btn-danger" disabled>
+                            <i class="fas fa-trash"></i> Delete Selected
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><i class="fas fa-code"></i> Built with HTML, CSS & JavaScript</p>
+                    <p class="storage-status">
+                        <i class="fas fa-database"></i> 
+                        <span id="storage-status">Data saved locally</span>
+                    </p>
+                </div>
+                
+                <div class="footer-buttons">
+                    <button id="export-btn" class="btn-secondary">
+                        <i class="fas fa-file-export"></i> Export
+                    </button>
+                    <button id="import-btn" class="btn-secondary">
+                        <i class="fas fa-file-import"></i> Import
+                    </button>
+                    <button id="reset-btn" class="btn-danger">
+                        <i class="fas fa-redo"></i> Reset All
+                    </button>
+                    <button id="theme-toggle" class="btn-secondary">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Hidden Import File Input -->
+    <input type="file" id="import-file" accept=".json" style="display: none;">
+    
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <span id="notification-message"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
